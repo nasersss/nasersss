@@ -109,6 +109,68 @@
     </script>
 
     <style>
+        /* ============================================
+           CSS Variables for Colors - Easy Maintenance
+           ============================================
+           All colors are centralized here for easy updates.
+           Change values here to update colors site-wide.
+           ============================================ */
+        :root {
+            /* Primary Colors */
+            --color-primary: #2563eb;
+            --color-primary-rgb: 37, 99, 235;
+            --color-primary-light: #3b82f6;
+            --color-primary-dark: #1d4ed8;
+            
+            /* Background Colors */
+            --bg-light: #fafafa;
+            --bg-light-card: rgba(255, 255, 255, 0.8);
+            --bg-dark: #0f172a;
+            --bg-dark-card: rgba(30, 41, 59, 0.6);
+            --bg-dark-card-rgb: 30, 41, 59;
+            
+            /* Text Colors */
+            --text-light-primary: #18181b;
+            --text-light-secondary: #3f3f46;
+            --text-light-muted: #52525b;
+            --text-dark-primary: #ffffff;
+            --text-dark-secondary: #e5e7eb;
+            --text-dark-muted: #9ca3af;
+            
+            /* Border Colors */
+            --border-light: #e4e4e7;
+            --border-dark: #1e293b;
+            --border-primary-light: rgba(37, 99, 235, 0.15);
+            --border-primary-dark: rgba(37, 99, 235, 0.2);
+            --border-primary-hover: rgba(37, 99, 235, 0.4);
+            
+            /* Shadow Colors */
+            --shadow-light: rgba(0, 0, 0, 0.1);
+            --shadow-primary-light: rgba(37, 99, 235, 0.1);
+            --shadow-primary-medium: rgba(37, 99, 235, 0.2);
+            --shadow-primary-strong: rgba(37, 99, 235, 0.4);
+            --shadow-primary-glow: rgba(37, 99, 235, 0.3);
+            
+            /* Accent Colors */
+            --color-success: #22c55e;
+            --color-success-light: #4ade80;
+            --color-warning: #f59e0b;
+            --color-warning-light: #fbbf24;
+            --color-error: #ef4444;
+            --color-info: #3b82f6;
+            
+            /* Scrollbar Colors */
+            --scrollbar-track-light: #e4e4e7;
+            --scrollbar-thumb: #2563eb;
+            --scrollbar-track-dark: #1e293b;
+            
+            /* Hero Background Gradients */
+            --hero-gradient-dark-1: rgba(37, 99, 235, 0.15);
+            --hero-gradient-dark-2: rgba(37, 99, 235, 0.1);
+            --hero-gradient-light-1: rgba(37, 99, 235, 0.08);
+            --hero-gradient-light-2: rgba(37, 99, 235, 0.05);
+        }
+        
         /* Theme Transition */
         html {
             transition: background-color 0.3s ease, color 0.3s ease;
@@ -117,7 +179,7 @@
         /* Dark Mode Scrollbar */
         .dark * {
             scrollbar-width: thin;
-            scrollbar-color: #2563eb #1e293b;
+            scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track-dark);
         }
 
         .dark ::-webkit-scrollbar {
@@ -125,18 +187,18 @@
         }
 
         .dark ::-webkit-scrollbar-track {
-            background: #1e293b;
+            background: var(--scrollbar-track-dark);
         }
 
         .dark ::-webkit-scrollbar-thumb {
-            background: #2563eb;
+            background: var(--scrollbar-thumb);
             border-radius: 4px;
         }
 
         /* Light Mode Scrollbar */
         :root:not(.dark) * {
             scrollbar-width: thin;
-            scrollbar-color: #2563eb #e4e4e7;
+            scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track-light);
         }
 
         :root:not(.dark) ::-webkit-scrollbar {
@@ -144,43 +206,47 @@
         }
 
         :root:not(.dark) ::-webkit-scrollbar-track {
-            background: #e4e4e7;
+            background: var(--scrollbar-track-light);
         }
 
         :root:not(.dark) ::-webkit-scrollbar-thumb {
-            background: #2563eb;
+            background: var(--scrollbar-thumb);
             border-radius: 4px;
         }
 
         .gradient-text {
-            color: #2563eb;
+            color: var(--color-primary);
+        }
+        
+        .dark .gradient-text {
+            color: var(--text-dark-primary);
         }
 
         .gradient-border {
             position: relative;
-            background: rgba(37, 99, 235, 0.05);
-            border: 1px solid rgba(37, 99, 235, 0.2);
+            background: rgba(var(--color-primary-rgb), 0.05);
+            border: 1px solid var(--border-primary-dark);
             border-radius: 1rem;
         }
 
         /* Dark Mode Glass Card */
         .dark .glass-card {
-            background: rgba(30, 41, 59, 0.6);
+            background: var(--bg-dark-card);
             backdrop-filter: blur(20px);
-            border: 1px solid rgba(37, 99, 235, 0.2);
+            border: 1px solid var(--border-primary-dark);
         }
 
         /* Light Mode Glass Card */
         :root:not(.dark) .glass-card {
-            background: rgba(255, 255, 255, 0.8);
+            background: var(--bg-light-card);
             backdrop-filter: blur(20px);
-            border: 1px solid rgba(37, 99, 235, 0.15);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border-primary-light);
+            box-shadow: 0 4px 30px var(--shadow-light);
         }
 
         .skill-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.2);
+            box-shadow: 0 20px 40px var(--shadow-primary-medium);
         }
 
         .experience-card {
@@ -189,8 +255,8 @@
 
         .experience-card:hover {
             transform: translateY(-5px);
-            border-color: rgba(37, 99, 235, 0.4);
-            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.1);
+            border-color: var(--border-primary-hover);
+            box-shadow: 0 10px 30px var(--shadow-primary-light);
         }
 
         .nav-link {
@@ -204,7 +270,7 @@
             left: 0;
             width: 0;
             height: 2px;
-            background: #2563eb;
+            background: var(--color-primary);
             transition: width 0.3s ease;
         }
 
@@ -214,14 +280,14 @@
 
         /* Dark Mode Hero BG */
         .dark .hero-bg {
-            background: radial-gradient(ellipse at top right, rgba(37, 99, 235, 0.15) 0%, transparent 50%),
-                radial-gradient(ellipse at bottom left, rgba(37, 99, 235, 0.1) 0%, transparent 50%);
+            background: radial-gradient(ellipse at top right, var(--hero-gradient-dark-1) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom left, var(--hero-gradient-dark-2) 0%, transparent 50%);
         }
 
         /* Light Mode Hero BG */
         :root:not(.dark) .hero-bg {
-            background: radial-gradient(ellipse at top right, rgba(37, 99, 235, 0.08) 0%, transparent 50%),
-                radial-gradient(ellipse at bottom left, rgba(37, 99, 235, 0.05) 0%, transparent 50%);
+            background: radial-gradient(ellipse at top right, var(--hero-gradient-light-1) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom left, var(--hero-gradient-light-2) 0%, transparent 50%);
         }
 
         .blob {
@@ -278,12 +344,20 @@
 
         .marquee-wrapper::before {
             left: 0;
-            background: linear-gradient(to right, var(--bg-primary) 0%, transparent 100%);
+            background: linear-gradient(to right, var(--bg-light) 0%, transparent 100%);
+        }
+        
+        .dark .marquee-wrapper::before {
+            background: linear-gradient(to right, var(--bg-dark) 0%, transparent 100%);
         }
 
         .marquee-wrapper::after {
             right: 0;
-            background: linear-gradient(to left, var(--bg-primary) 0%, transparent 100%);
+            background: linear-gradient(to left, var(--bg-light) 0%, transparent 100%);
+        }
+        
+        .dark .marquee-wrapper::after {
+            background: linear-gradient(to left, var(--bg-dark) 0%, transparent 100%);
         }
 
         .marquee-content {
@@ -308,7 +382,7 @@
 
         .contact-icon:hover {
             transform: scale(1.02);
-            box-shadow: 0 0 30px rgba(37, 99, 235, 0.4);
+            box-shadow: 0 0 30px var(--shadow-primary-strong);
         }
 
         .timeline-item::before {
@@ -319,27 +393,27 @@
             width: 16px;
             height: 16px;
             border-radius: 50%;
-            background: #2563eb;
-            box-shadow: 0 0 15px rgba(37, 99, 235, 0.3);
+            background: var(--color-primary);
+            box-shadow: 0 0 15px var(--shadow-primary-glow);
         }
 
         .btn-primary {
-            background: #2563eb;
+            background: var(--color-primary);
             transition: all 0.3s ease;
         }
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.4);
+            box-shadow: 0 10px 30px var(--shadow-primary-strong);
         }
 
         .dark .section-divider {
-            background: rgba(37, 99, 235, 0.15);
+            background: var(--border-primary-dark);
             height: 1px;
         }
 
         :root:not(.dark) .section-divider {
-            background: rgba(37, 99, 235, 0.1);
+            background: var(--border-primary-light);
             height: 1px;
         }
 
@@ -391,15 +465,15 @@
 
         /* Light mode specific text colors */
         :root:not(.dark) .light-text-primary {
-            color: #18181b;
+            color: var(--text-light-primary);
         }
 
         :root:not(.dark) .light-text-secondary {
-            color: #3f3f46;
+            color: var(--text-light-secondary);
         }
 
         :root:not(.dark) .light-text-muted {
-            color: #52525b;
+            color: var(--text-light-muted);
         }
     </style>
 </head>
@@ -435,7 +509,7 @@
                         <i class='bx bx-moon icon moon-icon text-primary-400'></i>
                     </button>
 
-                    <a href="./assets/cv.pdf" download
+                    <a href="./assets/DOC-20251120-WA0021..pdf" download="Nasser_Al-Ghaithi_CV.pdf"
                         class="btn-primary px-6 py-2.5 rounded-full text-white font-medium flex items-center gap-2">
                         <i class='bx bx-download'></i>
                         Download CV
@@ -473,7 +547,7 @@
                     class="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors py-2">Experience</a>
                 <a href="#contact"
                     class="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors py-2">Contact</a>
-                <a href="./assets/cv.pdf" download
+                <a href="./assets/DOC-20251120-WA0021..pdf" download="Nasser_Al-Ghaithi_CV.pdf"
                     class="btn-primary px-6 py-3 rounded-full text-white font-medium flex items-center justify-center gap-2">
                     <i class='bx bx-download'></i>
                     Download CV
@@ -873,6 +947,13 @@
                         <span class="font-medium">Team Player</span>
                     </div>
                     <div
+                    class="flex items-center gap-2 px-5 py-3 glass-card rounded-full text-gray-700 dark:text-gray-300 hover:scale-105 transition-transform duration-300 group">
+                    <i
+                        class='bx bx-check-circle text-primary-400 text-xl group-hover:scale-110 transition-transform'></i>
+                    <span class="font-medium">Leadership</span>
+                     </div>
+
+                    <div
                         class="flex items-center gap-2 px-5 py-3 glass-card rounded-full text-gray-700 dark:text-gray-300 hover:scale-105 transition-transform duration-300 group">
                         <i
                             class='bx bx-check-circle text-primary-400 text-xl group-hover:scale-110 transition-transform'></i>
@@ -1075,7 +1156,7 @@
                 <span
                     class="px-4 py-2 glass-card rounded-full text-sm text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-white hover:border-primary-500 transition-all cursor-default">CI/CD</span>
                 <span
-                    class="px-4 py-2 glass-card rounded-full text-sm text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-white hover:border-primary-500 transition-all cursor-default">AWS</span>
+                    class="px-4 py-2 glass-card rounded-full text-sm text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-white hover:border-primary-500 transition-all cursor-default">Clean Code</span>
                 <span
                     class="px-4 py-2 glass-card rounded-full text-sm text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-white hover:border-primary-500 transition-all cursor-default">Performance
                     Optimization</span>
