@@ -98,10 +98,25 @@
                         'glow': 'glow 2s ease-in-out infinite alternate',
                         'slide-up': 'slideUp 0.5s ease-out',
                         'fade-in': 'fadeIn 0.6s ease-out',
-                        'spin-slow': 'spin 3s linear infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                        'reverse-spin': 'reverse-spin 12s linear infinite',
+                        'orbit': 'orbit 20s linear infinite',
+                        'pulse-soft': 'pulse-soft 3s ease-in-out infinite',
                         'theme-toggle': 'themeToggle 0.5s ease-out',
                     },
                     keyframes: {
+                        'reverse-spin': {
+                            from: { transform: 'rotate(360deg)' },
+                            to: { transform: 'rotate(0deg)' }
+                        },
+                        'orbit': {
+                            from: { transform: 'rotate(0deg)' },
+                            to: { transform: 'rotate(360deg)' }
+                        },
+                        'pulse-soft': {
+                            '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+                            '50%': { opacity: '0.8', transform: 'scale(0.95)' }
+                        },
                         float: {
                             '0%, 100%': { transform: 'translateY(0px)' },
                             '50%': { transform: 'translateY(-20px)' },
@@ -577,6 +592,44 @@
             opacity: 1;
         }
 
+        /* Tech Stack Orbit Animation */
+        .tech-orbit-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tech-orbit-path {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px dashed rgba(var(--color-primary-rgb), 0.2);
+        }
+
+        .tech-icon-wrapper {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: var(--bg-light);
+            border: 1px solid var(--color-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: var(--color-primary);
+            box-shadow: 0 0 15px rgba(var(--color-primary-rgb), 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .dark .tech-icon-wrapper {
+            background: var(--bg-dark-card);
+            border-color: rgba(var(--color-primary-rgb), 0.5);
+            color: white;
+        }
+
         /* Testimonial Modal Styles */
         .testimonial-modal {
             position: fixed;
@@ -789,13 +842,57 @@
                 <div class="order-1 lg:order-2 flex justify-center" data-aos="fade-left" data-aos-duration="1000">
                     <div class="relative">
                         <div
-                            class="w-80 h-80 sm:w-96 sm:h-96 rounded-full border border-gray-200 dark:border-dark-800 p-2 animate-glow">
-                            <div
-                                class="w-full h-full rounded-full bg-gray-100 dark:bg-dark-900 flex items-center justify-center overflow-hidden">
-                                <!-- Placeholder Avatar -->
-                                <div class="text-center">
-                                    <i class='bx bx-user text-9xl text-gray-400 dark:text-gray-600'></i>
-                                    <p class="text-gray-500 text-sm mt-2">Your Photo Here</p>
+                            class="w-80 h-80 sm:w-96 sm:h-96 rounded-full border border-gray-200 dark:border-dark-800 p-2 animate-glow relative flex items-center justify-center">
+
+                            <!-- Animated Tech Stack Core -->
+                            <div class="tech-orbit-container">
+                                <!-- Orbit Paths -->
+                                <div class="tech-orbit-path w-[60%] h-[60%] animate-spin-slow opacity-20"></div>
+                                <div class="tech-orbit-path w-[85%] h-[85%] animate-reverse-spin opacity-10"></div>
+
+                                <!-- Central Core -->
+                                <div
+                                    class="relative z-10 w-32 h-32 rounded-full bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center shadow-2xl animate-pulse-soft">
+                                    <div
+                                        class="absolute inset-0 rounded-full bg-primary-400 blur-xl opacity-40 animate-pulse">
+                                    </div>
+                                    <i class='bx bx-code-block text-5xl text-white relative z-10'></i>
+                                </div>
+
+                                <!-- Orbiting Icons -->
+                                <div class="absolute inset-0 animate-orbit">
+                                    <!-- Icon 1: React -->
+                                    <div class="tech-icon-wrapper top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 hover:scale-125 transition-transform"
+                                        title="React">
+                                        <i class='bx bxl-react text-sky-400'></i>
+                                    </div>
+                                    <!-- Icon 2: Laravel -->
+                                    <div class="tech-icon-wrapper bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 hover:scale-125 transition-transform"
+                                        title="Laravel">
+                                        <i class='bx bxl-php text-indigo-500'></i>
+                                    </div>
+                                    <!-- Icon 3: Next.js -->
+                                    <div class="tech-icon-wrapper left-0 top-1/2 -translate-x-1/2 -translate-y-1/2 hover:scale-125 transition-transform"
+                                        title="Next.js">
+                                        <i class='bx bxl-visual-studio text-white bg-black rounded-full'></i>
+                                    </div>
+                                    <!-- Icon 4: Database -->
+                                    <div class="tech-icon-wrapper right-0 top-1/2 translate-x-1/2 -translate-y-1/2 hover:scale-125 transition-transform"
+                                        title="Database">
+                                        <i class='bx bx-data text-amber-500'></i>
+                                    </div>
+                                </div>
+
+                                <!-- Second Orbit Layer (Counter rotating) -->
+                                <div class="absolute inset-x-8 inset-y-8 animate-reverse-spin">
+                                    <div class="tech-icon-wrapper top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 text-sm"
+                                        title="Docker">
+                                        <i class='bx bxl-docker text-blue-400'></i>
+                                    </div>
+                                    <div class="tech-icon-wrapper bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-8 h-8 text-sm"
+                                        title="TypeScript">
+                                        <i class='bx bxl-typescript text-blue-600'></i>
+                                    </div>
                                 </div>
                             </div>
                         </div>
