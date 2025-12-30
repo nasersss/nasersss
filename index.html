@@ -267,16 +267,18 @@
         /* Dark Mode Glass Card */
         .dark .glass-card {
             background: var(--bg-dark-card);
-            backdrop-filter: blur(20px);
+            backdrop-filter: blur(12px);
             border: 1px solid var(--border-primary-dark);
+            will-change: transform, opacity;
         }
 
         /* Light Mode Glass Card */
         :root:not(.dark) .glass-card {
             background: var(--bg-light-card);
-            backdrop-filter: blur(20px);
+            backdrop-filter: blur(12px);
             border: 1px solid var(--border-primary-light);
             box-shadow: 0 4px 30px var(--shadow-light);
+            will-change: transform, opacity;
         }
 
         .skill-card:hover {
@@ -284,8 +286,14 @@
             box-shadow: 0 20px 40px var(--shadow-primary-medium);
         }
 
+        .skill-card {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+            will-change: transform;
+        }
+
         .experience-card {
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+            will-change: transform;
         }
 
         .experience-card:hover {
@@ -606,7 +614,9 @@
             position: absolute;
             border-radius: 50%;
             border: 1px dashed rgba(var(--color-primary-rgb), 0.15);
-            transition: all 0.5s ease;
+            transition: transform 0.5s ease, border-color 0.5s ease;
+            will-change: transform;
+            transform: translateZ(0);
         }
 
         .tech-orbit-route {
@@ -630,7 +640,9 @@
             font-size: 1.25rem;
             color: var(--color-primary);
             box-shadow: 0 0 15px rgba(var(--color-primary-rgb), 0.2);
-            transition: all 0.3s ease;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+            will-change: transform;
+            transform: translateZ(0);
         }
 
         .dark .tech-icon-wrapper {
@@ -647,6 +659,24 @@
         .dark .tech-orbit-route {
             border-color: rgba(var(--color-primary-rgb), 0.15);
             box-shadow: inset 0 0 15px rgba(var(--color-primary-rgb), 0.05), 0 0 15px rgba(var(--color-primary-rgb), 0.05);
+        }
+
+        /* Performance Optimization Classes */
+        .optimize-gpu {
+            backface-visibility: hidden;
+            perspective: 1000px;
+            transform: translateZ(0);
+            will-change: transform, opacity;
+        }
+
+        .animate-float,
+        .animate-glow,
+        .animate-orbit,
+        .animate-reverse-spin,
+        .animate-spin-slow,
+        .animate-pulse-soft {
+            will-change: transform, opacity;
+            transform: translateZ(0);
         }
 
         /* Testimonial Modal Styles */
@@ -1877,23 +1907,35 @@
         // Run theme init immediately
         initTheme();
 
-        // Initialize AOS
+        // Initialize AOS with performance optimizations
         AOS.init({
             duration: 800,
             easing: 'ease-out-cubic',
             once: true,
-            offset: 100
+            offset: 50,
+            disable: 'phone', // Optional: disable on mobile if still laggy
+            debounceDelay: 50,
+            throttleDelay: 99
         });
 
-        // Navbar scroll effect
+        // Navbar scroll effect with requestAnimationFrame for performance
         const navbar = document.getElementById('navbar');
+        let scrollTimeout;
+        let isScrolling = false;
+
         window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('glass-card', 'shadow-lg');
-            } else {
-                navbar.classList.remove('glass-card', 'shadow-lg');
+            if (!isScrolling) {
+                window.requestAnimationFrame(() => {
+                    if (window.scrollY > 50) {
+                        navbar.classList.add('glass-card', 'shadow-lg');
+                    } else {
+                        navbar.classList.remove('glass-card', 'shadow-lg');
+                    }
+                    isScrolling = false;
+                });
+                isScrolling = true;
             }
-        });
+        }, { passive: true });
 
         // Mobile menu toggle
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
