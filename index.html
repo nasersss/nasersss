@@ -605,7 +605,16 @@
         .tech-orbit-path {
             position: absolute;
             border-radius: 50%;
-            border: 1px dashed rgba(var(--color-primary-rgb), 0.2);
+            border: 1px dashed rgba(var(--color-primary-rgb), 0.15);
+            transition: all 0.5s ease;
+        }
+
+        .tech-orbit-route {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(var(--color-primary-rgb), 0.08);
+            box-shadow: inset 0 0 10px rgba(var(--color-primary-rgb), 0.03), 0 0 10px rgba(var(--color-primary-rgb), 0.03);
+            pointer-events: none;
         }
 
         .tech-icon-wrapper {
@@ -628,6 +637,16 @@
             background: var(--bg-dark-card);
             border-color: rgba(var(--color-primary-rgb), 0.5);
             color: white;
+            box-shadow: 0 0 20px rgba(var(--color-primary-rgb), 0.3);
+        }
+
+        .dark .tech-orbit-path {
+            border-color: rgba(var(--color-primary-rgb), 0.3);
+        }
+
+        .dark .tech-orbit-route {
+            border-color: rgba(var(--color-primary-rgb), 0.15);
+            box-shadow: inset 0 0 15px rgba(var(--color-primary-rgb), 0.05), 0 0 15px rgba(var(--color-primary-rgb), 0.05);
         }
 
         /* Testimonial Modal Styles */
@@ -846,8 +865,11 @@
 
                             <!-- Animated Tech Stack Core -->
                             <div class="tech-orbit-container">
-                                <!-- Orbit Paths -->
+                                <!-- Orbit Paths & Routes -->
+                                <div class="tech-orbit-route w-[60%] h-[60%]"></div>
                                 <div class="tech-orbit-path w-[60%] h-[60%] animate-spin-slow opacity-20"></div>
+
+                                <div class="tech-orbit-route w-[85%] h-[85%]"></div>
                                 <div class="tech-orbit-path w-[85%] h-[85%] animate-reverse-spin opacity-10"></div>
 
                                 <!-- Central Core -->
@@ -901,7 +923,7 @@
                         <div class="absolute -top-4 -right-4 glass-card px-4 py-2 rounded-xl animate-float">
                             <div class="flex items-center gap-2">
                                 <i class='bx bxs-star text-yellow-400'></i>
-                                <span class="text-sm font-medium text-gray-700 dark:text-gray-200">5+ Years Exp</span>
+                                <span class="text-sm font-medium text-gray-700 dark:text-gray-200">3+ Years Exp</span>
                             </div>
                         </div>
 
@@ -1956,7 +1978,7 @@
 
         // Testimonial Switching Functionality
         let currentTestimonialIndex = 0;
-        const totalTestimonials = 6;
+        const totalTestimonials = 5;
         const MAX_TEXT_LENGTH = 250; // Maximum characters before truncation
         let autoplayInterval = null;
         let autoplayProgress = 0;
