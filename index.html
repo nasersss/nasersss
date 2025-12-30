@@ -121,14 +121,14 @@
             --color-primary-rgb: 37, 99, 235;
             --color-primary-light: #3b82f6;
             --color-primary-dark: #1d4ed8;
-            
+
             /* Background Colors */
             --bg-light: #fafafa;
             --bg-light-card: rgba(255, 255, 255, 0.8);
             --bg-dark: #0f172a;
             --bg-dark-card: rgba(30, 41, 59, 0.6);
             --bg-dark-card-rgb: 30, 41, 59;
-            
+
             /* Text Colors */
             --text-light-primary: #18181b;
             --text-light-secondary: #3f3f46;
@@ -136,21 +136,21 @@
             --text-dark-primary: #ffffff;
             --text-dark-secondary: #e5e7eb;
             --text-dark-muted: #9ca3af;
-            
+
             /* Border Colors */
             --border-light: #e4e4e7;
             --border-dark: #1e293b;
             --border-primary-light: rgba(37, 99, 235, 0.15);
             --border-primary-dark: rgba(37, 99, 235, 0.2);
             --border-primary-hover: rgba(37, 99, 235, 0.4);
-            
+
             /* Shadow Colors */
             --shadow-light: rgba(0, 0, 0, 0.1);
             --shadow-primary-light: rgba(37, 99, 235, 0.1);
             --shadow-primary-medium: rgba(37, 99, 235, 0.2);
             --shadow-primary-strong: rgba(37, 99, 235, 0.4);
             --shadow-primary-glow: rgba(37, 99, 235, 0.3);
-            
+
             /* Accent Colors */
             --color-success: #22c55e;
             --color-success-light: #4ade80;
@@ -158,19 +158,19 @@
             --color-warning-light: #fbbf24;
             --color-error: #ef4444;
             --color-info: #3b82f6;
-            
+
             /* Scrollbar Colors */
             --scrollbar-track-light: #e4e4e7;
             --scrollbar-thumb: #2563eb;
             --scrollbar-track-dark: #1e293b;
-            
+
             /* Hero Background Gradients */
             --hero-gradient-dark-1: rgba(37, 99, 235, 0.15);
             --hero-gradient-dark-2: rgba(37, 99, 235, 0.1);
             --hero-gradient-light-1: rgba(37, 99, 235, 0.08);
             --hero-gradient-light-2: rgba(37, 99, 235, 0.05);
         }
-        
+
         /* Theme Transition */
         html {
             transition: background-color 0.3s ease, color 0.3s ease;
@@ -217,7 +217,7 @@
         .gradient-text {
             color: var(--color-primary);
         }
-        
+
         .dark .gradient-text {
             color: var(--text-dark-primary);
         }
@@ -314,6 +314,67 @@
             transform: translateY(-8px) scale(1.02);
         }
 
+        /* Elegant Testimonial Card Styles - Dribbble Inspired */
+        .testimonial-elegant-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .testimonial-elegant-card:hover {
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .testimonial-reviewer {
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-reviewer.active {
+            opacity: 1 !important;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark .testimonial-reviewer.active {
+            background: var(--bg-dark-card);
+        }
+
+        .testimonial-reviewer.active .w-16 {
+            transform: scale(1);
+        }
+
+        .testimonial-reviewer:not(.active) .w-16,
+        .testimonial-reviewer:not(.active) .w-12 {
+            transform: scale(0.9);
+        }
+
+        .testimonial-content {
+            animation: fadeInUp 0.4s ease-out;
+        }
+
+        .testimonial-content.hidden {
+            display: none;
+        }
+
+        .testimonial-content.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Serif font for testimonial text */
+        .font-serif {
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
         /* Infinite Marquee Animation */
         @keyframes marquee {
             0% {
@@ -346,7 +407,7 @@
             left: 0;
             background: linear-gradient(to right, var(--bg-light) 0%, transparent 100%);
         }
-        
+
         .dark .marquee-wrapper::before {
             background: linear-gradient(to right, var(--bg-dark) 0%, transparent 100%);
         }
@@ -355,7 +416,7 @@
             right: 0;
             background: linear-gradient(to left, var(--bg-light) 0%, transparent 100%);
         }
-        
+
         .dark .marquee-wrapper::after {
             background: linear-gradient(to left, var(--bg-dark) 0%, transparent 100%);
         }
@@ -474,6 +535,94 @@
 
         :root:not(.dark) .light-text-muted {
             color: var(--text-light-muted);
+        }
+
+        /* Custom Scrollbar for Testimonials */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: var(--color-primary);
+            border-radius: 4px;
+            opacity: 0.5;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: var(--color-primary);
+            opacity: 1;
+        }
+
+        /* Testimonial Modal Styles */
+        .testimonial-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .testimonial-modal-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+        }
+
+        .testimonial-modal-content {
+            position: relative;
+            max-width: 700px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .testimonial-modal.active .testimonial-modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        /* Active reviewer highlight animation */
+        .testimonial-reviewer.active {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark .testimonial-reviewer.active {
+            background: linear-gradient(135deg, rgba(30, 30, 30, 0.9) 0%, rgba(30, 30, 30, 0.7) 100%);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Testimonial content fade animation */
+        .testimonial-content {
+            animation: fadeInUp 0.4s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
     </style>
 </head>
@@ -680,287 +829,377 @@
 
         </div>
 
-        <!-- Testimonials Infinite Marquee -->
-        <div class="marquee-wrapper py-4" data-aos="fade-up" data-aos-delay="200">
-            <div class="marquee-content">
-                <!-- First set of testimonials -->
-                <div class="marquee-card glass-card rounded-2xl p-6">
-                    <div class="flex items-center gap-1 mb-4">
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                    </div>
-                    <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-6 text-sm">
-                        "Nasser's ability to simplify complex requirements and deliver clean, efficient code is
-                        exceptional. A true asset to any development team."
-                    </p>
-                    <div class="flex items-center gap-3">
-                        <div
-                            class="w-10 h-10 rounded-full bg-primary-500 flex items-center justify-center text-white font-bold text-sm">
-                            AM
-                        </div>
-                        <div>
-                            <h4 class="font-semibold text-gray-900 dark:text-white text-sm">Ahmed Al-Maskari</h4>
-                            <p class="text-gray-500 text-xs">Product Manager @ Jisr</p>
-                        </div>
-                    </div>
+        <!-- Dribbble-Inspired Elegant Testimonials -->
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8" data-aos="fade-up" data-aos-delay="200">
+            <!-- Large decorative shape behind card -->
+            <div class="relative">
+                <div
+                    class="absolute -top-16 -left-16 w-64 h-64 bg-primary-500/20 rounded-full blur-3xl hidden lg:block">
                 </div>
 
-                <div class="marquee-card glass-card rounded-2xl p-6">
-                    <div class="flex items-center gap-1 mb-4">
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                    </div>
-                    <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-6 text-sm">
-                        "A highly collaborative developer who consistently bridges the gap between design and
-                        functionality. His React expertise significantly improved our project performance."
-                    </p>
-                    <div class="flex items-center gap-3">
-                        <div
-                            class="w-10 h-10 rounded-full bg-primary-500 flex items-center justify-center text-white font-bold text-sm">
-                            KB
-                        </div>
-                        <div>
-                            <h4 class="font-semibold text-gray-900 dark:text-white text-sm">Khalid Bin Salman</h4>
-                            <p class="text-gray-500 text-xs">Senior Frontend Engineer</p>
-                        </div>
-                    </div>
-                </div>
+                <!-- Main Testimonial Card -->
+                <div
+                    class="testimonial-elegant-card bg-white dark:bg-dark-800 rounded-3xl shadow-2xl overflow-hidden relative">
+                    <div class="flex flex-col lg:flex-row min-h-[500px]">
 
-                <div class="marquee-card glass-card rounded-2xl p-6">
-                    <div class="flex items-center gap-1 mb-4">
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                    </div>
-                    <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-6 text-sm">
-                        "Working with Nasser is a designer's dream. He has a sharp eye for detail and ensures every
-                        micro-interaction is perfectly implemented."
-                    </p>
-                    <div class="flex items-center gap-3">
-                        <div
-                            class="w-10 h-10 rounded-full bg-green-500 flex items-center justify-center text-white font-bold text-sm">
-                            MS
-                        </div>
-                        <div>
-                            <h4 class="font-semibold text-gray-900 dark:text-white text-sm">Mona Al-Said</h4>
-                            <p class="text-gray-500 text-xs">UI/UX Designer</p>
-                        </div>
-                    </div>
-                </div>
+                        <!-- Left Side - Avatar Navigation -->
+                        <div class="lg:w-[35%] p-8 lg:p-10 bg-gray-50/50 dark:bg-dark-900/50 relative">
+                            <!-- Customer Reviews Header -->
+                            <div class="mb-10">
+                                <div class="w-12 h-1 bg-primary-500 mb-4"></div>
+                                <h3 class="font-outfit text-xl font-bold text-gray-900 dark:text-white">Customer Reviews
+                                </h3>
+                            </div>
 
-                <div class="marquee-card glass-card rounded-2xl p-6">
-                    <div class="flex items-center gap-1 mb-4">
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                    </div>
-                    <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-6 text-sm">
-                        "Exceptional full-stack skills. Nasser's leadership in the team was instrumental in delivering
-                        high-quality solutions for our diverse clients."
-                    </p>
-                    <div class="flex items-center gap-3">
-                        <div
-                            class="w-10 h-10 rounded-full bg-orange-500 flex items-center justify-center text-white font-bold text-sm">
-                            SA
-                        </div>
-                        <div>
-                            <h4 class="font-semibold text-gray-900 dark:text-white text-sm">Salim Al-Harthy</h4>
-                            <p class="text-gray-500 text-xs">CTO @ Goup-dev</p>
-                        </div>
-                    </div>
-                </div>
+                            <!-- Avatar List with Curved Line -->
+                            <div
+                                class="relative testimonial-avatars-container max-h-[340px] overflow-y-auto pr-2 custom-scrollbar">
+                                <!-- Reviewer 1 - Hashim (Active by default) -->
+                                <div class="testimonial-reviewer active relative z-10 flex items-center gap-4 p-4 rounded-2xl cursor-pointer transition-all duration-300 bg-white dark:bg-dark-800 shadow-lg mb-4"
+                                    onclick="switchTestimonial(0)" data-index="0">
+                                    <div
+                                        class="w-14 h-14 rounded-full bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center text-white font-bold text-lg shadow-lg ring-4 ring-primary-500/20 flex-shrink-0">
+                                        HA
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <h4 class="font-semibold text-gray-900 dark:text-white text-sm truncate">Hashim
+                                            Al-Aidaroos</h4>
+                                        <p class="text-gray-500 dark:text-gray-400 text-xs mt-0.5 truncate">General
+                                            Manager</p>
+                                        <div class="flex items-center gap-1 mt-1">
+                                            <i class='bx bxs-star text-yellow-400 text-xs'></i>
+                                            <span class="text-primary-500 font-semibold text-xs">5.0</span>
+                                        </div>
+                                    </div>
+                                </div>
 
-                <div class="marquee-card glass-card rounded-2xl p-6">
-                    <div class="flex items-center gap-1 mb-4">
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                    </div>
-                    <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-6 text-sm">
-                        "His deep knowledge of Laravel and React Query allowed us to build highly scalable features.
-                        Always professional and focused on results."
-                    </p>
-                    <div class="flex items-center gap-3">
-                        <div
-                            class="w-10 h-10 rounded-full bg-purple-500 flex items-center justify-center text-white font-bold text-sm">
-                            FL
-                        </div>
-                        <div>
-                            <h4 class="font-semibold text-gray-900 dark:text-white text-sm">Fatma Al-Lawati</h4>
-                            <p class="text-gray-500 text-xs">Lead Developer</p>
-                        </div>
-                    </div>
-                </div>
+                                <!-- Reviewer 2 - Zaidan -->
+                                <div class="testimonial-reviewer relative z-10 flex items-center gap-4 p-4 rounded-2xl cursor-pointer transition-all duration-300 hover:bg-white/50 dark:hover:bg-dark-700/50 mb-4 opacity-60"
+                                    onclick="switchTestimonial(1)" data-index="1">
+                                    <div
+                                        class="w-11 h-11 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center text-white font-bold text-sm shadow-md flex-shrink-0">
+                                        ZS
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <h4 class="font-medium text-gray-700 dark:text-gray-300 text-sm truncate">Zaidan
+                                            Sufian</h4>
+                                        <p class="text-gray-400 text-xs truncate">General Manager</p>
+                                    </div>
+                                </div>
 
-                <!-- Duplicate set for seamless loop -->
-                <div class="marquee-card glass-card rounded-2xl p-6">
-                    <div class="flex items-center gap-1 mb-4">
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                    </div>
-                    <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-6 text-sm">
-                        "Nasser's ability to simplify complex requirements and deliver clean, efficient code is
-                        exceptional. A true asset to any development team."
-                    </p>
-                    <div class="flex items-center gap-3">
-                        <div
-                            class="w-10 h-10 rounded-full bg-primary-500 flex items-center justify-center text-white font-bold text-sm">
-                            AM
-                        </div>
-                        <div>
-                            <h4 class="font-semibold text-gray-900 dark:text-white text-sm">Ahmed Al-Maskari</h4>
-                            <p class="text-gray-500 text-xs">Product Manager @ Jisr</p>
-                        </div>
-                    </div>
-                </div>
+                                <!-- Reviewer 3 - Ahmed -->
+                                <div class="testimonial-reviewer relative z-10 flex items-center gap-4 p-4 rounded-2xl cursor-pointer transition-all duration-300 hover:bg-white/50 dark:hover:bg-dark-700/50 mb-4 opacity-60"
+                                    onclick="switchTestimonial(2)" data-index="2">
+                                    <div
+                                        class="w-11 h-11 rounded-full bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-white font-bold text-sm shadow-md flex-shrink-0">
+                                        AM
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <h4 class="font-medium text-gray-700 dark:text-gray-300 text-sm truncate">Ahmed
+                                            Mohammed</h4>
+                                        <p class="text-gray-400 text-xs truncate">CTO</p>
+                                    </div>
+                                </div>
 
-                <div class="marquee-card glass-card rounded-2xl p-6">
-                    <div class="flex items-center gap-1 mb-4">
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                    </div>
-                    <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-6 text-sm">
-                        "A highly collaborative developer who consistently bridges the gap between design and
-                        functionality. His React expertise significantly improved our project performance."
-                    </p>
-                    <div class="flex items-center gap-3">
-                        <div
-                            class="w-10 h-10 rounded-full bg-primary-500 flex items-center justify-center text-white font-bold text-sm">
-                            KB
-                        </div>
-                        <div>
-                            <h4 class="font-semibold text-gray-900 dark:text-white text-sm">Khalid Bin Salman</h4>
-                            <p class="text-gray-500 text-xs">Senior Frontend Engineer</p>
-                        </div>
-                    </div>
-                </div>
+                                <!-- Reviewer 4 - Sara -->
+                                <div class="testimonial-reviewer relative z-10 flex items-center gap-4 p-4 rounded-2xl cursor-pointer transition-all duration-300 hover:bg-white/50 dark:hover:bg-dark-700/50 mb-4 opacity-60"
+                                    onclick="switchTestimonial(3)" data-index="3">
+                                    <div
+                                        class="w-11 h-11 rounded-full bg-gradient-to-br from-pink-400 to-rose-600 flex items-center justify-center text-white font-bold text-sm shadow-md flex-shrink-0">
+                                        SK
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <h4 class="font-medium text-gray-700 dark:text-gray-300 text-sm truncate">Sara
+                                            Al-Kathiri</h4>
+                                        <p class="text-gray-400 text-xs truncate">Project Manager</p>
+                                    </div>
+                                </div>
 
-                <div class="marquee-card glass-card rounded-2xl p-6">
-                    <div class="flex items-center gap-1 mb-4">
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                    </div>
-                    <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-6 text-sm">
-                        "Working with Nasser is a designer's dream. He has a sharp eye for detail and ensures every
-                        micro-interaction is perfectly implemented."
-                    </p>
-                    <div class="flex items-center gap-3">
-                        <div
-                            class="w-10 h-10 rounded-full bg-green-500 flex items-center justify-center text-white font-bold text-sm">
-                            MS
-                        </div>
-                        <div>
-                            <h4 class="font-semibold text-gray-900 dark:text-white text-sm">Mona Al-Said</h4>
-                            <p class="text-gray-500 text-xs">UI/UX Designer</p>
-                        </div>
-                    </div>
-                </div>
+                                <!-- Reviewer 5 - Omar -->
+                                <div class="testimonial-reviewer relative z-10 flex items-center gap-4 p-4 rounded-2xl cursor-pointer transition-all duration-300 hover:bg-white/50 dark:hover:bg-dark-700/50 mb-4 opacity-60"
+                                    onclick="switchTestimonial(4)" data-index="4">
+                                    <div
+                                        class="w-11 h-11 rounded-full bg-gradient-to-br from-violet-400 to-purple-600 flex items-center justify-center text-white font-bold text-sm shadow-md flex-shrink-0">
+                                        OB
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <h4 class="font-medium text-gray-700 dark:text-gray-300 text-sm truncate">Omar
+                                            Bin-Laden</h4>
+                                        <p class="text-gray-400 text-xs truncate">Technical Lead</p>
+                                    </div>
+                                </div>
 
-                <div class="marquee-card glass-card rounded-2xl p-6">
-                    <div class="flex items-center gap-1 mb-4">
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                    </div>
-                    <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-6 text-sm">
-                        "Exceptional full-stack skills. Nasser's leadership in the team was instrumental in delivering
-                        high-quality solutions for our diverse clients."
-                    </p>
-                    <div class="flex items-center gap-3">
-                        <div
-                            class="w-10 h-10 rounded-full bg-orange-500 flex items-center justify-center text-white font-bold text-sm">
-                            SA
+                                <!-- Reviewer 6 - Fatima -->
+                                <div class="testimonial-reviewer relative z-10 flex items-center gap-4 p-4 rounded-2xl cursor-pointer transition-all duration-300 hover:bg-white/50 dark:hover:bg-dark-700/50 mb-4 opacity-60"
+                                    onclick="switchTestimonial(5)" data-index="5">
+                                    <div
+                                        class="w-11 h-11 rounded-full bg-gradient-to-br from-teal-400 to-cyan-600 flex items-center justify-center text-white font-bold text-sm shadow-md flex-shrink-0">
+                                        FA
+                                    </div>
+                                    <div class="flex-1 min-w-0">
+                                        <h4 class="font-medium text-gray-700 dark:text-gray-300 text-sm truncate">Fatima
+                                            Al-Rashid</h4>
+                                        <p class="text-gray-400 text-xs truncate">CEO</p>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <div>
-                            <h4 class="font-semibold text-gray-900 dark:text-white text-sm">Salim Al-Harthy</h4>
-                            <p class="text-gray-500 text-xs">CTO @ Goup-dev</p>
-                        </div>
-                    </div>
-                </div>
 
-                <div class="marquee-card glass-card rounded-2xl p-6">
-                    <div class="flex items-center gap-1 mb-4">
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                        <i class='bx bxs-star text-yellow-400'></i>
-                    </div>
-                    <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-6 text-sm">
-                        "His deep knowledge of Laravel and React Query allowed us to build highly scalable features.
-                        Always professional and focused on results."
-                    </p>
-                    <div class="flex items-center gap-3">
-                        <div
-                            class="w-10 h-10 rounded-full bg-purple-500 flex items-center justify-center text-white font-bold text-sm">
-                            FL
+                        <!-- Right Side - Testimonial Content -->
+                        <div class="lg:w-[65%] p-8 lg:p-12 flex flex-col justify-center relative">
+                            <!-- Large Quote Mark -->
+                            <div class="absolute top-8 left-8 lg:top-12 lg:left-12">
+                                <span
+                                    class="text-8xl lg:text-9xl font-serif text-gray-200 dark:text-gray-700 leading-none select-none">"</span>
+                            </div>
+
+                            <!-- Autoplay Progress Bar -->
+                            <div
+                                class="absolute top-0 left-0 right-0 h-1 bg-gray-200 dark:bg-gray-700 overflow-hidden rounded-t-3xl">
+                                <div id="autoplay-progress"
+                                    class="h-full bg-gradient-to-r from-primary-400 to-primary-600 transition-all duration-100"
+                                    style="width: 0%"></div>
+                            </div>
+
+                            <!-- Testimonial Text Container -->
+                            <div class="relative z-10 pt-12 lg:pt-16">
+                                <!-- Testimonial 1 -->
+                                <div class="testimonial-content active" data-index="0"
+                                    data-full-text="Nasser Al-Ghaithi is a distinguished figure in the world of programming, combining creativity and precision in his work. He is a master of his tools and transforms ideas into fully realized digital realities, making him a prime example of a professional programmer who doesn't settle for superficial solutions but always seeks the best and most innovative. What distinguishes Nasser is not only his technical skill but also his high moral character and humble spirit. He treats his colleagues with kindness and respect, and is keen to share his knowledge and support others, setting a positive example of combining science and ethics. He is a model of someone who proves that true success is not based solely on skill, but also on the human values that accompany it.">
+                                    <div class="testimonial-text-wrapper">
+                                        <p
+                                            class="font-serif italic text-gray-600 dark:text-gray-300 text-lg lg:text-xl leading-relaxed testimonial-text">
+                                        </p>
+                                        <button onclick="openTestimonialModal(0)"
+                                            class="read-more-btn hidden mt-4 text-primary-500 hover:text-primary-600 font-medium text-sm inline-flex items-center gap-1 transition-colors">
+                                            Read More <i class='bx bx-right-arrow-alt'></i>
+                                        </button>
+                                    </div>
+
+                                    <!-- Author Signature -->
+                                    <div class="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
+                                        <h4 class="font-outfit font-bold text-xl text-gray-900 dark:text-gray-200">
+                                            Hashim Muhammad
+                                            Al-Aidaroos</h4>
+                                        <p class="text-gray-500 dark:text-gray-400 font-medium text-sm mt-1">General
+                                            Manager of Top Arab Institute for Skills and Science Development</p>
+                                        <a href="#"
+                                            class="linkedin-profile-link inline-flex items-center gap-2 text-gray-900 hover:text-blue-600 text-sm font-medium transition-colors mt-3 dark:text-gray-200"
+                                            data-index="0">
+                                            <i class='bx bxl-linkedin text-lg'></i>
+                                            <span>View on LinkedIn</span>
+                                            <i class='bx bx-link-external text-xs'></i>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Testimonial 2 -->
+                                <div class="testimonial-content hidden" data-index="1"
+                                    data-full-text="We thank Engineer Nasser Al-Ghaithi for his highly professional design of the website for Satar Engineering Consulting Company. The website accurately reflects the company's identity, demonstrating a clear commitment to quality and deadlines. It was an exceptional experience, and we highly recommend working with him.">
+                                    <div class="testimonial-text-wrapper">
+                                        <p
+                                            class="font-serif italic text-gray-600 dark:text-gray-300 text-lg lg:text-xl leading-relaxed testimonial-text">
+                                        </p>
+                                        <button onclick="openTestimonialModal(1)"
+                                            class="read-more-btn hidden mt-4 text-primary-500 hover:text-primary-600 font-medium text-sm inline-flex items-center gap-1 transition-colors">
+                                            Read More <i class='bx bx-right-arrow-alt'></i>
+                                        </button>
+                                    </div>
+
+                                    <!-- Author Signature -->
+                                    <div class="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
+                                        <h4 class="font-outfit font-bold text-xl text-gray-900 dark:text-gray-200">
+                                            Zaidan Sufian</h4>
+                                        <p class="text-gray-500 dark:text-gray-400 font-medium text-sm mt-1">General
+                                            Manager of Satar Engineering Consulting Company</p>
+                                        <a href="#"
+                                            class="linkedin-profile-link inline-flex items-center gap-2 text-gray-900 hover:text-blue-600 text-sm font-medium transition-colors mt-3 dark:text-gray-200"
+                                            data-index="1">
+                                            <i class='bx bxl-linkedin text-lg'></i>
+                                            <span>View on LinkedIn</span>
+                                            <i class='bx bx-link-external text-xs'></i>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Testimonial 3 -->
+                                <div class="testimonial-content hidden" data-index="2"
+                                    data-full-text="Working with Nasser has been an absolute pleasure. His deep understanding of both frontend and backend technologies allowed us to build a robust e-commerce platform that exceeded our expectations. He consistently delivered high-quality code on time and was always willing to go the extra mile to ensure the project's success. His problem-solving skills and attention to detail are truly exceptional. I would highly recommend Nasser to anyone looking for a skilled and reliable full-stack developer.">
+                                    <div class="testimonial-text-wrapper">
+                                        <p
+                                            class="font-serif italic text-gray-600 dark:text-gray-300 text-lg lg:text-xl leading-relaxed testimonial-text">
+                                        </p>
+                                        <button onclick="openTestimonialModal(2)"
+                                            class="read-more-btn hidden mt-4 text-primary-500 hover:text-primary-600 font-medium text-sm inline-flex items-center gap-1 transition-colors">
+                                            Read More <i class='bx bx-right-arrow-alt'></i>
+                                        </button>
+                                    </div>
+
+                                    <!-- Author Signature -->
+                                    <div class="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
+                                        <h4 class="font-outfit font-bold text-xl text-gray-900 dark:text-gray-200">Ahmed
+                                            Mohammed</h4>
+                                        <p class="text-gray-500 dark:text-gray-400 font-medium text-sm mt-1">CTO of Tech
+                                            Innovations Co.</p>
+                                        <a href="#"
+                                            class="linkedin-profile-link inline-flex items-center gap-2 text-gray-900 hover:text-blue-600 text-sm font-medium transition-colors mt-3 dark:text-gray-200"
+                                            data-index="2">
+                                            <i class='bx bxl-linkedin text-lg'></i>
+                                            <span>View on LinkedIn</span>
+                                            <i class='bx bx-link-external text-xs'></i>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Testimonial 4 -->
+                                <div class="testimonial-content hidden" data-index="3"
+                                    data-full-text="Nasser demonstrated exceptional project management skills alongside his technical expertise. He not only delivered a stunning React application but also helped streamline our development processes. His ability to communicate complex technical concepts in simple terms made collaboration effortless. The application he built has significantly improved our team's productivity and user satisfaction rates have increased by 40%. We're already planning our next project with him.">
+                                    <div class="testimonial-text-wrapper">
+                                        <p
+                                            class="font-serif italic text-gray-600 dark:text-gray-300 text-lg lg:text-xl leading-relaxed testimonial-text">
+                                        </p>
+                                        <button onclick="openTestimonialModal(3)"
+                                            class="read-more-btn hidden mt-4 text-primary-500 hover:text-primary-600 font-medium text-sm inline-flex items-center gap-1 transition-colors">
+                                            Read More <i class='bx bx-right-arrow-alt'></i>
+                                        </button>
+                                    </div>
+
+                                    <!-- Author Signature -->
+                                    <div class="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
+                                        <h4 class="font-outfit font-bold text-xl text-gray-900 dark:text-gray-200">Sara
+                                            Al-Kathiri</h4>
+                                        <p class="text-gray-500 dark:text-gray-400 font-medium text-sm mt-1">Project
+                                            Manager at Digital Solutions Ltd.</p>
+                                        <a href="#"
+                                            class="linkedin-profile-link inline-flex items-center gap-2 text-gray-900 hover:text-blue-600 text-sm font-medium transition-colors mt-3 dark:text-gray-200"
+                                            data-index="3">
+                                            <i class='bx bxl-linkedin text-lg'></i>
+                                            <span>View on LinkedIn</span>
+                                            <i class='bx bx-link-external text-xs'></i>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Testimonial 5 -->
+                                <div class="testimonial-content hidden" data-index="4"
+                                    data-full-text="As a Technical Lead, I've worked with many developers, but Nasser stands out for his clean code practices and architectural thinking. He implemented our Laravel API with such elegance that our team members found it incredibly easy to maintain and extend. His TypeScript skills are top-notch, and he introduced several best practices that we've since adopted across all our projects. A true professional who elevates every team he joins.">
+                                    <div class="testimonial-text-wrapper">
+                                        <p
+                                            class="font-serif italic text-gray-600 dark:text-gray-300 text-lg lg:text-xl leading-relaxed testimonial-text">
+                                        </p>
+                                        <button onclick="openTestimonialModal(4)"
+                                            class="read-more-btn hidden mt-4 text-primary-500 hover:text-primary-600 font-medium text-sm inline-flex items-center gap-1 transition-colors">
+                                            Read More <i class='bx bx-right-arrow-alt'></i>
+                                        </button>
+                                    </div>
+
+                                    <!-- Author Signature -->
+                                    <div class="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
+                                        <h4 class="font-outfit font-bold text-xl text-gray-900 dark:text-gray-200">Omar
+                                            Bin-Laden</h4>
+                                        <p class="text-gray-500 dark:text-gray-400 font-medium text-sm mt-1">Technical
+                                            Lead at CloudFirst Systems</p>
+                                        <a href="#"
+                                            class="linkedin-profile-link inline-flex items-center gap-2 text-gray-900 hover:text-blue-600 text-sm font-medium transition-colors mt-3 dark:text-gray-200"
+                                            data-index="4">
+                                            <i class='bx bxl-linkedin text-lg'></i>
+                                            <span>View on LinkedIn</span>
+                                            <i class='bx bx-link-external text-xs'></i>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Testimonial 6 -->
+                                <div class="testimonial-content hidden" data-index="5"
+                                    data-full-text="Nasser transformed our vision into reality with a Next.js website that has become our company's digital flagship. His attention to performance optimization resulted in lighthouse scores above 95 across all metrics. What impressed me most was his proactive approach - he suggested improvements we hadn't even considered, such as implementing progressive web app features and advanced SEO strategies. His work directly contributed to a 60% increase in our online leads.">
+                                    <div class="testimonial-text-wrapper">
+                                        <p
+                                            class="font-serif italic text-gray-600 dark:text-gray-300 text-lg lg:text-xl leading-relaxed testimonial-text">
+                                        </p>
+                                        <button onclick="openTestimonialModal(5)"
+                                            class="read-more-btn hidden mt-4 text-primary-500 hover:text-primary-600 font-medium text-sm inline-flex items-center gap-1 transition-colors">
+                                            Read More <i class='bx bx-right-arrow-alt'></i>
+                                        </button>
+                                    </div>
+
+                                    <!-- Author Signature -->
+                                    <div class="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
+                                        <h4 class="font-outfit font-bold text-xl text-gray-900 dark:text-gray-200">
+                                            Fatima Al-Rashid</h4>
+                                        <p class="text-gray-500 dark:text-gray-400 font-medium text-sm mt-1">CEO of
+                                            Arabian Digital Marketing Agency</p>
+                                        <a href="#"
+                                            class="linkedin-profile-link inline-flex items-center gap-2 text-gray-900 hover:text-blue-600 text-sm font-medium transition-colors mt-3 dark:text-gray-200"
+                                            data-index="5">
+                                            <i class='bx bxl-linkedin text-lg'></i>
+                                            <span>View on LinkedIn</span>
+                                            <i class='bx bx-link-external text-xs'></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Navigation Arrows -->
+                            <div class="flex items-center gap-4 mt-8">
+                                <button onclick="prevTestimonial()"
+                                    class="w-12 h-12 rounded-full border-2 border-gray-300 dark:border-gray-600 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:border-primary-500 hover:text-primary-500 transition-all">
+                                    <i class='bx bx-chevron-left text-2xl'></i>
+                                </button>
+                                <button onclick="nextTestimonial()"
+                                    class="w-12 h-12 rounded-full border-2 border-gray-300 dark:border-gray-600 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:border-primary-500 hover:text-primary-500 transition-all">
+                                    <i class='bx bx-chevron-right text-2xl'></i>
+                                </button>
+                                <!-- Autoplay Toggle -->
+                                <button id="autoplay-toggle" onclick="toggleAutoplay()"
+                                    class="w-12 h-12 rounded-full border-2 border-gray-300 dark:border-gray-600 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:border-primary-500 hover:text-primary-500 transition-all"
+                                    title="Toggle autoplay">
+                                    <i class='bx bx-pause text-2xl' id="autoplay-icon"></i>
+                                </button>
+                                <span class="text-gray-400 text-sm ml-2"><span id="current-review">1</span> / <span
+                                        id="total-reviews">6</span></span>
+                            </div>
                         </div>
-                        <div>
-                            <h4 class="font-semibold text-gray-900 dark:text-white text-sm">Fatma Al-Lawati</h4>
-                            <p class="text-gray-500 text-xs">Lead Developer</p>
-                        </div>
+
                     </div>
                 </div>
             </div>
-            <!-- Professional Qualities - Moved Below Marquee -->
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
-                <div class="flex flex-wrap justify-center gap-4" data-aos="fade-up" data-aos-delay="300">
-                    <div
-                        class="flex items-center gap-2 px-5 py-3 glass-card rounded-full text-gray-700 dark:text-gray-300 hover:scale-105 transition-transform duration-300 group">
-                        <i
-                            class='bx bx-check-circle text-primary-400 text-xl group-hover:scale-110 transition-transform'></i>
-                        <span class="font-medium">Clean Code Advocate</span>
-                    </div>
-                    <div
-                        class="flex items-center gap-2 px-5 py-3 glass-card rounded-full text-gray-700 dark:text-gray-300 hover:scale-105 transition-transform duration-300 group">
-                        <i
-                            class='bx bx-check-circle text-primary-400 text-xl group-hover:scale-110 transition-transform'></i>
-                        <span class="font-medium">Problem Solver</span>
-                    </div>
-                    <div
-                        class="flex items-center gap-2 px-5 py-3 glass-card rounded-full text-gray-700 dark:text-gray-300 hover:scale-105 transition-transform duration-300 group">
-                        <i
-                            class='bx bx-check-circle text-primary-400 text-xl group-hover:scale-110 transition-transform'></i>
-                        <span class="font-medium">Team Player</span>
-                    </div>
-                    <div
+        </div>
+        <!-- Professional Qualities - Moved Below Marquee -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
+            <div class="flex flex-wrap justify-center gap-4" data-aos="fade-up" data-aos-delay="300">
+                <div
+                    class="flex items-center gap-2 px-5 py-3 glass-card rounded-full text-gray-700 dark:text-gray-300 hover:scale-105 transition-transform duration-300 group">
+                    <i
+                        class='bx bx-check-circle text-primary-400 text-xl group-hover:scale-110 transition-transform'></i>
+                    <span class="font-medium">Clean Code Advocate</span>
+                </div>
+                <div
+                    class="flex items-center gap-2 px-5 py-3 glass-card rounded-full text-gray-700 dark:text-gray-300 hover:scale-105 transition-transform duration-300 group">
+                    <i
+                        class='bx bx-check-circle text-primary-400 text-xl group-hover:scale-110 transition-transform'></i>
+                    <span class="font-medium">Problem Solver</span>
+                </div>
+                <div
+                    class="flex items-center gap-2 px-5 py-3 glass-card rounded-full text-gray-700 dark:text-gray-300 hover:scale-105 transition-transform duration-300 group">
+                    <i
+                        class='bx bx-check-circle text-primary-400 text-xl group-hover:scale-110 transition-transform'></i>
+                    <span class="font-medium">Team Player</span>
+                </div>
+                <div
                     class="flex items-center gap-2 px-5 py-3 glass-card rounded-full text-gray-700 dark:text-gray-300 hover:scale-105 transition-transform duration-300 group">
                     <i
                         class='bx bx-check-circle text-primary-400 text-xl group-hover:scale-110 transition-transform'></i>
                     <span class="font-medium">Leadership</span>
-                     </div>
+                </div>
 
-                    <div
-                        class="flex items-center gap-2 px-5 py-3 glass-card rounded-full text-gray-700 dark:text-gray-300 hover:scale-105 transition-transform duration-300 group">
-                        <i
-                            class='bx bx-check-circle text-primary-400 text-xl group-hover:scale-110 transition-transform'></i>
-                        <span class="font-medium">Detail Oriented</span>
-                    </div>
+                <div
+                    class="flex items-center gap-2 px-5 py-3 glass-card rounded-full text-gray-700 dark:text-gray-300 hover:scale-105 transition-transform duration-300 group">
+                    <i
+                        class='bx bx-check-circle text-primary-400 text-xl group-hover:scale-110 transition-transform'></i>
+                    <span class="font-medium">Detail Oriented</span>
                 </div>
             </div>
+        </div>
     </section>
 
     <!-- Divider -->
@@ -1156,7 +1395,8 @@
                 <span
                     class="px-4 py-2 glass-card rounded-full text-sm text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-white hover:border-primary-500 transition-all cursor-default">CI/CD</span>
                 <span
-                    class="px-4 py-2 glass-card rounded-full text-sm text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-white hover:border-primary-500 transition-all cursor-default">Clean Code</span>
+                    class="px-4 py-2 glass-card rounded-full text-sm text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-white hover:border-primary-500 transition-all cursor-default">Clean
+                    Code</span>
                 <span
                     class="px-4 py-2 glass-card rounded-full text-sm text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-white hover:border-primary-500 transition-all cursor-default">Performance
                     Optimization</span>
@@ -1458,6 +1698,41 @@
         </div>
     </footer>
 
+    <!-- Testimonial Modal -->
+    <div id="testimonial-modal" class="testimonial-modal">
+        <div class="testimonial-modal-backdrop" onclick="closeTestimonialModal()"></div>
+        <div class="testimonial-modal-content glass-card rounded-3xl p-8 lg:p-12">
+            <!-- Close Button -->
+            <button onclick="closeTestimonialModal()"
+                class="absolute top-4 right-4 w-10 h-10 rounded-full border-2 border-gray-300 dark:border-gray-600 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:border-primary-500 hover:text-primary-500 transition-all">
+                <i class='bx bx-x text-2xl'></i>
+            </button>
+
+            <!-- Modal Content -->
+            <div class="pt-4">
+                <!-- Quote Mark -->
+                <span class="text-6xl font-serif text-primary-500/20 leading-none select-none">"</span>
+
+                <!-- Full Testimonial Text -->
+                <p id="modal-testimonial-text"
+                    class="font-serif italic text-gray-600 dark:text-gray-300 text-lg lg:text-xl leading-relaxed mt-2">
+                </p>
+
+                <!-- Author Info -->
+                <div class="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700 flex items-center gap-4">
+                    <div id="modal-author-avatar"
+                        class="w-14 h-14 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-lg">
+                    </div>
+                    <div>
+                        <h4 id="modal-author-name" class="font-outfit font-bold text-xl text-gray-900 dark:text-white">
+                        </h4>
+                        <p id="modal-author-position" class="text-primary-500 font-medium text-sm mt-1"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Back to Top Button -->
     <button id="back-to-top"
         class="fixed bottom-8 right-8 w-12 h-12 btn-primary rounded-full flex items-center justify-center opacity-0 invisible transition-all duration-300 z-50">
@@ -1601,6 +1876,284 @@
                     link.classList.add('text-gray-900', 'dark:text-white');
                 }
             });
+        });
+
+        // Testimonial Switching Functionality
+        let currentTestimonialIndex = 0;
+        const totalTestimonials = 6;
+        const MAX_TEXT_LENGTH = 250; // Maximum characters before truncation
+        let autoplayInterval = null;
+        let autoplayProgress = 0;
+        let isAutoplayEnabled = true;
+        const AUTOPLAY_DURATION = 5000; // 5 seconds per testimonial
+        const PROGRESS_UPDATE_INTERVAL = 50; // Update progress every 50ms
+
+        // Testimonial data for modal
+        const testimonialData = [
+            {
+                name: 'Hashim Muhammad Al-Aidaroos',
+                position: 'General Manager of Top Arab Institute for Skills and Science Development',
+                initials: 'HA',
+                gradient: 'from-primary-400 to-primary-600',
+                linkedin: 'https://www.linkedin.com/in/%D9%87%D8%A7%D8%B4%D9%85-%D8%A7%D9%84%D8%B9%D9%8A%D8%AF%D8%B1%D9%88%D8%B3-b243b619b/'
+            },
+            {
+                name: 'Zaidan Sufian',
+                position: 'General Manager of Satar Engineering Consulting Company',
+                initials: 'ZS',
+                gradient: 'from-emerald-400 to-emerald-600',
+                linkedin: 'https://www.linkedin.com/in/zaidan-sufian/'
+            },
+            {
+                name: 'Ahmed Mohammed',
+                position: 'CTO of Tech Innovations Co.',
+                initials: 'AM',
+                gradient: 'from-amber-400 to-orange-600',
+                linkedin: 'https://www.linkedin.com/in/'
+            },
+            {
+                name: 'Sara Al-Kathiri',
+                position: 'Project Manager at Digital Solutions Ltd.',
+                initials: 'SK',
+                gradient: 'from-pink-400 to-rose-600',
+                linkedin: 'https://www.linkedin.com/in/'
+            },
+            {
+                name: 'Omar Bin-Laden',
+                position: 'Technical Lead at CloudFirst Systems',
+                initials: 'OB',
+                gradient: 'from-violet-400 to-purple-600',
+                linkedin: 'https://www.linkedin.com/in/'
+            },
+            {
+                name: 'Fatima Al-Rashid',
+                position: 'CEO of Arabian Digital Marketing Agency',
+                initials: 'FA',
+                gradient: 'from-teal-400 to-cyan-600',
+                linkedin: 'https://www.linkedin.com/in/'
+            }
+        ];
+
+        // Truncate text and show/hide read more button
+        function truncateText(index) {
+            const contentEl = document.querySelectorAll('.testimonial-content')[index];
+            if (!contentEl) return;
+
+            const fullText = contentEl.getAttribute('data-full-text');
+            const textEl = contentEl.querySelector('.testimonial-text');
+            const readMoreBtn = contentEl.querySelector('.read-more-btn');
+
+            if (fullText.length > MAX_TEXT_LENGTH) {
+                const truncated = fullText.substring(0, MAX_TEXT_LENGTH).trim() + '...';
+                textEl.textContent = truncated;
+                readMoreBtn.classList.remove('hidden');
+            } else {
+                textEl.textContent = fullText;
+                readMoreBtn.classList.add('hidden');
+            }
+        }
+
+        // Initialize all testimonial texts
+        function initializeTestimonialTexts() {
+            for (let i = 0; i < totalTestimonials; i++) {
+                truncateText(i);
+            }
+        }
+
+        // Open modal with full testimonial
+        function openTestimonialModal(index) {
+            pauseAutoplay();
+
+            const contentEl = document.querySelectorAll('.testimonial-content')[index];
+            const fullText = contentEl.getAttribute('data-full-text');
+            const data = testimonialData[index];
+
+            document.getElementById('modal-testimonial-text').textContent = fullText;
+            document.getElementById('modal-author-name').textContent = data.name;
+            document.getElementById('modal-author-position').textContent = data.position;
+
+            const avatarEl = document.getElementById('modal-author-avatar');
+            avatarEl.textContent = data.initials;
+            avatarEl.className = `w-14 h-14 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-lg bg-gradient-to-br ${data.gradient}`;
+
+            const modal = document.getElementById('testimonial-modal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close modal
+        function closeTestimonialModal() {
+            const modal = document.getElementById('testimonial-modal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+
+            if (isAutoplayEnabled) {
+                startAutoplay();
+            }
+        }
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeTestimonialModal();
+            }
+        });
+
+        function switchTestimonial(index) {
+            currentTestimonialIndex = index;
+            resetAutoplayProgress();
+
+            // Update reviewer buttons
+            document.querySelectorAll('.testimonial-reviewer').forEach((reviewer, i) => {
+                if (i === index) {
+                    reviewer.classList.add('active');
+                    reviewer.classList.remove('opacity-60');
+                    // Make avatar bigger for active
+                    const avatar = reviewer.querySelector('[class*="w-11"], [class*="w-14"]');
+                    if (avatar) {
+                        avatar.classList.remove('w-11', 'h-11');
+                        avatar.classList.add('w-14', 'h-14');
+                    }
+                } else {
+                    reviewer.classList.remove('active');
+                    reviewer.classList.add('opacity-60');
+                    // Make avatar smaller for inactive
+                    const avatar = reviewer.querySelector('[class*="w-14"], [class*="w-11"]');
+                    if (avatar) {
+                        avatar.classList.remove('w-14', 'h-14');
+                        avatar.classList.add('w-11', 'h-11');
+                    }
+                }
+            });
+
+            // Update testimonial content with animation
+            document.querySelectorAll('.testimonial-content').forEach((content, i) => {
+                if (i === index) {
+                    content.classList.remove('hidden');
+                    content.classList.add('active');
+                    // Re-trigger animation
+                    content.style.animation = 'none';
+                    content.offsetHeight; // Trigger reflow
+                    content.style.animation = null;
+                } else {
+                    content.classList.add('hidden');
+                    content.classList.remove('active');
+                }
+            });
+
+            // Update LinkedIn links in the visible testimonial
+            document.querySelectorAll('.linkedin-profile-link').forEach((link) => {
+                const linkIndex = parseInt(link.getAttribute('data-index'));
+                if (linkIndex === index) {
+                    link.href = testimonialData[index].linkedin;
+                    link.target = '_blank';
+                }
+            });
+
+            // Update counter
+            document.getElementById('current-review').textContent = index + 1;
+
+            // Scroll the reviewer into view if needed
+            const reviewerEl = document.querySelectorAll('.testimonial-reviewer')[index];
+            if (reviewerEl) {
+                reviewerEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        function nextTestimonial() {
+            const nextIndex = (currentTestimonialIndex + 1) % totalTestimonials;
+            switchTestimonial(nextIndex);
+        }
+
+        function prevTestimonial() {
+            const prevIndex = (currentTestimonialIndex - 1 + totalTestimonials) % totalTestimonials;
+            switchTestimonial(prevIndex);
+        }
+
+        // Autoplay functionality
+        function startAutoplay() {
+            if (autoplayInterval) return;
+
+            autoplayProgress = 0;
+            autoplayInterval = setInterval(() => {
+                autoplayProgress += (PROGRESS_UPDATE_INTERVAL / AUTOPLAY_DURATION) * 100;
+                updateProgressBar();
+
+                if (autoplayProgress >= 100) {
+                    nextTestimonial();
+                    autoplayProgress = 0;
+                }
+            }, PROGRESS_UPDATE_INTERVAL);
+        }
+
+        function pauseAutoplay() {
+            if (autoplayInterval) {
+                clearInterval(autoplayInterval);
+                autoplayInterval = null;
+            }
+        }
+
+        function resetAutoplayProgress() {
+            autoplayProgress = 0;
+            updateProgressBar();
+        }
+
+        function updateProgressBar() {
+            const progressBar = document.getElementById('autoplay-progress');
+            if (progressBar) {
+                progressBar.style.width = autoplayProgress + '%';
+            }
+        }
+
+        function toggleAutoplay() {
+            isAutoplayEnabled = !isAutoplayEnabled;
+            const icon = document.getElementById('autoplay-icon');
+
+            if (isAutoplayEnabled) {
+                icon.classList.remove('bx-play');
+                icon.classList.add('bx-pause');
+                startAutoplay();
+            } else {
+                icon.classList.remove('bx-pause');
+                icon.classList.add('bx-play');
+                pauseAutoplay();
+                document.getElementById('autoplay-progress').style.width = '0%';
+            }
+        }
+
+        // Pause on hover
+        const testimonialCard = document.querySelector('.testimonial-elegant-card');
+        if (testimonialCard) {
+            testimonialCard.addEventListener('mouseenter', () => {
+                if (isAutoplayEnabled) {
+                    pauseAutoplay();
+                }
+            });
+
+            testimonialCard.addEventListener('mouseleave', () => {
+                if (isAutoplayEnabled) {
+                    startAutoplay();
+                }
+            });
+        }
+
+        // Initialize all LinkedIn profile links
+        function initializeLinkedInLinks() {
+            document.querySelectorAll('.linkedin-profile-link').forEach((link) => {
+                const linkIndex = parseInt(link.getAttribute('data-index'));
+                if (linkIndex >= 0 && linkIndex < testimonialData.length) {
+                    link.href = testimonialData[linkIndex].linkedin;
+                    link.target = '_blank';
+                }
+            });
+        }
+
+        // Initialize testimonials
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeTestimonialTexts();
+            initializeLinkedInLinks();
+            switchTestimonial(0);
+            startAutoplay();
         });
     </script>
 </body>
