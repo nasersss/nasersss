@@ -2053,10 +2053,21 @@
             // Update counter
             document.getElementById('current-review').textContent = index + 1;
 
-            // Scroll the reviewer into view if needed
+            // Scroll the reviewer into view within its container ONLY
+            const container = document.querySelector('.testimonial-avatars-container');
             const reviewerEl = document.querySelectorAll('.testimonial-reviewer')[index];
-            if (reviewerEl) {
-                reviewerEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            if (container && reviewerEl) {
+                const containerRect = container.getBoundingClientRect();
+                const reviewerRect = reviewerEl.getBoundingClientRect();
+
+                // Only scroll if it's NOT fully visible in the container
+                if (reviewerRect.top < containerRect.top || reviewerRect.bottom > containerRect.bottom) {
+                    const scrollTarget = reviewerEl.offsetTop - container.offsetTop - (container.clientHeight / 2) + (reviewerEl.clientHeight / 2);
+                    container.scrollTo({
+                        top: scrollTarget,
+                        behavior: 'smooth'
+                    });
+                }
             }
         }
 
